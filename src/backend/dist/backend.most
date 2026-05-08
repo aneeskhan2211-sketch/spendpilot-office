@@ -1,0 +1,244 @@
+// Version: 1.0.0
+type ApprovalAction__495986080 = {#Approved; #Rejected; #Verified};
+type Approval__1064714301 =
+  {
+    action : ApprovalAction__495986080;
+    actorId : UserId__158757552;
+    comment : Text;
+    createdAt : Timestamp__301639476;
+    expenseId : Nat;
+    id : Nat;
+    role : Role__300349085
+  };
+type AssetCategory__879850690 =
+  {#AC; #CCTV; #Furniture; #Laptop; #Mobile; #Other; #Printer; #Router};
+type AssetCondition__899420868 = {#Damaged; #Fair; #Good; #Poor};
+type Asset__1027649419 =
+  {
+    assignedToStaffId : ?Nat;
+    category : AssetCategory__879850690;
+    companyId : CompanyId__78853864;
+    condition : AssetCondition__899420868;
+    id : Nat;
+    maintenanceNotes : Text;
+    name : Text;
+    purchaseCost : Nat;
+    purchaseDate : Timestamp__301639476;
+    warrantyExpiry : ?Timestamp__301639476
+  };
+type AuditLog__339806731 =
+  {
+    action : Text;
+    actorId : UserId__158757552;
+    companyId : CompanyId__78853864;
+    createdAt : Timestamp__301639476;
+    details : Text;
+    entityId : Nat;
+    entityType : Text;
+    id : Nat
+  };
+type Branch__449439178 =
+  {companyId : CompanyId__78853864; id : Nat; location : Text; name : Text};
+type Budget__1057894151 =
+  {
+    amount : Nat;
+    categoryId : Nat;
+    companyId : CompanyId__78853864;
+    id : Nat;
+    month : Nat;
+    usedAmount : Nat;
+    year : Nat
+  };
+type CategoryName__627062171 =
+  {
+    #Maintenance;
+    #Marketing;
+    #Meals;
+    #OfficeSupplies;
+    #Other;
+    #Rent;
+    #Travel;
+    #Utilities
+  };
+type CompanyId__78853864 = Nat;
+type CompanyMember__256278151 =
+  {
+    companyId : CompanyId__78853864;
+    joinedAt : Timestamp__301639476;
+    role : Role__300349085;
+    userId : UserId__158757552
+  };
+type Company__237223002 =
+  {
+    active : Bool;
+    createdAt : Timestamp__301639476;
+    id : CompanyId__78853864;
+    name : Text;
+    ownerId : UserId__158757552;
+    planId : PlanId__999688320
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExpenseCategory__493016342 =
+  {companyId : CompanyId__78853864; id : Nat; name : CategoryName__627062171};
+type ExpenseStatus__820485598 = {#Approved; #Pending; #Rejected};
+type Expense__518864710 =
+  {
+    amount : Nat;
+    branchId : ?Nat;
+    categoryId : Nat;
+    companyId : CompanyId__78853864;
+    createdAt : Timestamp__301639476;
+    date : Timestamp__301639476;
+    id : Nat;
+    isDeleted : Bool;
+    notes : Text;
+    paymentMode : PaymentMode__619291830;
+    receiptUrl : ?Text;
+    status : ExpenseStatus__820485598;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552;
+    vendorId : ?Nat
+  };
+type Int__270357528 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PaymentMode__619291830 = {#BankTransfer; #Card; #Cash; #Other; #UPI};
+type PlanId__999688320 = {#Business; #Enterprise; #Pro; #Starter};
+type Role__300349085 =
+  {#Accountant; #CompanyOwner; #Employee; #Manager; #SuperAdmin};
+type SalaryStatus__1008407081 = {#Paid; #Unpaid};
+type Salary__511866365 =
+  {
+    advance : Nat;
+    baseSalary : Nat;
+    bonus : Nat;
+    companyId : CompanyId__78853864;
+    deduction : Nat;
+    id : Nat;
+    month : Nat;
+    netPayable : Nat;
+    paidDate : ?Timestamp__301639476;
+    staffId : Nat;
+    status : SalaryStatus__1008407081;
+    year : Nat
+  };
+type StaffStatus__950776937 = {#Active; #Inactive};
+type Staff__435384826 =
+  {
+    baseSalary : Nat;
+    branchId : ?Nat;
+    companyId : CompanyId__78853864;
+    designation : Text;
+    email : Text;
+    id : Nat;
+    name : Text;
+    status : StaffStatus__950776937
+  };
+type Time__796480547 = Int__270357528;
+type Time__900049286 = Time__796480547;
+type Timestamp__301639476 = Time__900049286;
+type UserId__158757552 = Principal;
+type Vendor__522313448 =
+  {
+    category : Text;
+    companyId : CompanyId__78853864;
+    contactEmail : ?Text;
+    contactPhone : ?Text;
+    id : Nat;
+    name : Text
+  };
+actor {
+  stable approvals :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Approval__1064714301]];
+      var elementIndex : Nat__490723111
+    };
+  stable assets :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Asset__1027649419]];
+      var elementIndex : Nat__490723111
+    };
+  stable auditLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditLog__339806731]];
+      var elementIndex : Nat__490723111
+    };
+  stable branches :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Branch__449439178]];
+      var elementIndex : Nat__490723111
+    };
+  stable budgets :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Budget__1057894151]];
+      var elementIndex : Nat__490723111
+    };
+  stable categories :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ExpenseCategory__493016342]];
+      var elementIndex : Nat__490723111
+    };
+  stable companies :
+    {
+      var root : Node__46230540<CompanyId__78853864, Company__237223002>;
+      var size : Nat__490723111
+    };
+  stable counters :
+    {
+      var nextApprovalId : Nat;
+      var nextAssetId : Nat;
+      var nextAuditId : Nat;
+      var nextBranchId : Nat;
+      var nextBudgetId : Nat;
+      var nextCategoryId : Nat;
+      var nextCompanyId : Nat;
+      var nextExpenseId : Nat;
+      var nextSalaryId : Nat;
+      var nextStaffId : Nat;
+      var nextVendorId : Nat;
+      var seeded : Bool
+    };
+  stable expenses :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Expense__518864710]];
+      var elementIndex : Nat__490723111
+    };
+  stable members :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CompanyMember__256278151]];
+      var elementIndex : Nat__490723111
+    };
+  stable salaries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Salary__511866365]];
+      var elementIndex : Nat__490723111
+    };
+  stable staff :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Staff__435384826]];
+      var elementIndex : Nat__490723111
+    };
+  stable vendors :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Vendor__522313448]];
+      var elementIndex : Nat__490723111
+    }
+};

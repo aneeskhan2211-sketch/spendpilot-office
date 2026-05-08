@@ -1,0 +1,31 @@
+{
+  "overview": "SpendPilot Office is a production-ready B2B SaaS for office expense management. Multi-tenant architecture with 5 user roles, full approval workflows, salary tracking, asset management, budget control, and real-time dashboards. Built for small offices, clinics, schools, agencies, and service companies.",
+  "features": [
+    "Multi-tenant company management with role-based access (Super Admin, Owner, Manager, Accountant, Employee)",
+    "Expense management with receipt uploads, approval workflows, and audit logs",
+    "Salary management with staff tracking, advances, bonuses, and deductions",
+    "Office asset tracking for laptops, furniture, equipment with warranty management",
+    "Budget control with category-wise limits and 80%/100% alerts",
+    "Interactive dashboards with Recharts charts and KPI cards",
+    "Reports module with category, employee, vendor, and branch reports",
+    "Super Admin panel with company management, MRR tracking, and subscription plans",
+    "Stripe subscription integration (Starter, Business, Pro, Enterprise plans)",
+    "Dark/light mode, mobile responsive, Framer Motion animations",
+    "Landing and pricing pages for SaaS marketing"
+  ],
+  "category": "productivity",
+  "tags": [
+    "saas",
+    "expense-management",
+    "office",
+    "multi-tenant",
+    "approval-workflow",
+    "salary",
+    "assets",
+    "budget",
+    "reports",
+    "b2b",
+    "dashboard"
+  ],
+  "last_updated": "2026-05-08T05:47:37.582Z"
+}

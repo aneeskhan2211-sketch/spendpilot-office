@@ -1,0 +1,359 @@
+type Vendor = 
+ record {
+   category: text;
+   companyId: CompanyId;
+   contactEmail: opt text;
+   contactPhone: opt text;
+   id: nat;
+   name: text;
+ };
+type UserId = principal;
+type Timestamp = int;
+type SubscriptionPlan = 
+ record {
+   features: vec text;
+   maxUsers: nat;
+   planId: PlanId;
+   priceUsd: nat;
+ };
+type StaffStatus = 
+ variant {
+   Active;
+   Inactive;
+ };
+type Staff = 
+ record {
+   baseSalary: nat;
+   branchId: opt nat;
+   companyId: CompanyId;
+   designation: text;
+   email: text;
+   id: nat;
+   name: text;
+   status: StaffStatus;
+ };
+type SalaryStatus = 
+ variant {
+   Paid;
+   Unpaid;
+ };
+type Salary = 
+ record {
+   advance: nat;
+   baseSalary: nat;
+   bonus: nat;
+   companyId: CompanyId;
+   deduction: nat;
+   id: nat;
+   month: nat;
+   netPayable: nat;
+   paidDate: opt Timestamp;
+   staffId: nat;
+   status: SalaryStatus;
+   year: nat;
+ };
+type Role = 
+ variant {
+   Accountant;
+   CompanyOwner;
+   Employee;
+   Manager;
+   SuperAdmin;
+ };
+type Result_9 = 
+ variant {
+   err: text;
+   ok: Branch;
+ };
+type Result_8 = 
+ variant {
+   err: text;
+   ok: ExpenseCategory;
+ };
+type Result_7 = 
+ variant {
+   err: text;
+   ok: Company;
+ };
+type Result_6 = 
+ variant {
+   err: text;
+   ok: Expense;
+ };
+type Result_5 = 
+ variant {
+   err: text;
+   ok: Salary;
+ };
+type Result_4 = 
+ variant {
+   err: text;
+   ok: Staff;
+ };
+type Result_3 = 
+ variant {
+   err: text;
+   ok: Vendor;
+ };
+type Result_2 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type Result_12 = 
+ variant {
+   err: text;
+   ok;
+ };
+type Result_11 = 
+ variant {
+   err: text;
+   ok: Approval;
+ };
+type Result_10 = 
+ variant {
+   err: text;
+   ok: Asset;
+ };
+type Result_1 = 
+ variant {
+   err: text;
+   ok: bool;
+ };
+type Result = 
+ variant {
+   err: text;
+   ok: Budget;
+ };
+type PlanId = 
+ variant {
+   Business;
+   Enterprise;
+   Pro;
+   Starter;
+ };
+type PaymentMode = 
+ variant {
+   BankTransfer;
+   Card;
+   Cash;
+   Other;
+   UPI;
+ };
+type ExpenseStatus = 
+ variant {
+   Approved;
+   Pending;
+   Rejected;
+ };
+type ExpenseFilter = 
+ record {
+   branchId: opt nat;
+   categoryId: opt nat;
+   companyId: CompanyId;
+   fromDate: opt Timestamp;
+   status: opt ExpenseStatus;
+   toDate: opt Timestamp;
+   userId: opt UserId;
+   vendorId: opt nat;
+ };
+type ExpenseCategory = 
+ record {
+   companyId: CompanyId;
+   id: nat;
+   name: CategoryName;
+ };
+type Expense = 
+ record {
+   amount: nat;
+   branchId: opt nat;
+   categoryId: nat;
+   companyId: CompanyId;
+   createdAt: Timestamp;
+   date: Timestamp;
+   id: nat;
+   isDeleted: bool;
+   notes: text;
+   paymentMode: PaymentMode;
+   receiptUrl: opt text;
+   status: ExpenseStatus;
+   updatedAt: Timestamp;
+   userId: UserId;
+   vendorId: opt nat;
+ };
+type DashboardSummary = 
+ record {
+   assetExpense: nat;
+   budgetExceededCount: nat;
+   pendingApprovals: nat;
+   rentExpense: nat;
+   salaryExpense: nat;
+   topCategories: vec record {
+                        text;
+                        nat;
+                      };
+   totalExpensesThisMonth: nat;
+ };
+type CompanyMember = 
+ record {
+   companyId: CompanyId;
+   joinedAt: Timestamp;
+   role: Role;
+   userId: UserId;
+ };
+type CompanyId = nat;
+type Company = 
+ record {
+   active: bool;
+   createdAt: Timestamp;
+   id: CompanyId;
+   name: text;
+   ownerId: UserId;
+   planId: PlanId;
+ };
+type CategoryName = 
+ variant {
+   Maintenance;
+   Marketing;
+   Meals;
+   OfficeSupplies;
+   Other;
+   Rent;
+   Travel;
+   Utilities;
+ };
+type Budget = 
+ record {
+   amount: nat;
+   categoryId: nat;
+   companyId: CompanyId;
+   id: nat;
+   month: nat;
+   usedAmount: nat;
+   year: nat;
+ };
+type Branch = 
+ record {
+   companyId: CompanyId;
+   id: nat;
+   location: text;
+   name: text;
+ };
+type AuditLog = 
+ record {
+   action: text;
+   actorId: UserId;
+   companyId: CompanyId;
+   createdAt: Timestamp;
+   details: text;
+   entityId: nat;
+   entityType: text;
+   id: nat;
+ };
+type AssetCondition = 
+ variant {
+   Damaged;
+   Fair;
+   Good;
+   Poor;
+ };
+type AssetCategory = 
+ variant {
+   AC;
+   CCTV;
+   Furniture;
+   Laptop;
+   Mobile;
+   Other;
+   Printer;
+   Router;
+ };
+type Asset = 
+ record {
+   assignedToStaffId: opt nat;
+   category: AssetCategory;
+   companyId: CompanyId;
+   condition: AssetCondition;
+   id: nat;
+   maintenanceNotes: text;
+   name: text;
+   purchaseCost: nat;
+   purchaseDate: Timestamp;
+   warrantyExpiry: opt Timestamp;
+ };
+type ApprovalAction = 
+ variant {
+   Approved;
+   Rejected;
+   Verified;
+ };
+type Approval = 
+ record {
+   action: ApprovalAction;
+   actorId: UserId;
+   comment: text;
+   createdAt: Timestamp;
+   expenseId: nat;
+   id: nat;
+   role: Role;
+ };
+service : {
+  addCompanyMember: (companyId: CompanyId, userId: UserId, role: Role) ->
+   (Result_12);
+  approveExpense: (expenseId: nat, companyId: CompanyId, action:
+   ApprovalAction, comment: text) -> (Result_11);
+  createAsset: (companyId: CompanyId, name: text, category: AssetCategory,
+   purchaseDate: Timestamp, purchaseCost: nat, assignedTo: opt nat,
+   warrantyExpiry: opt Timestamp, condition: AssetCondition, notes: text) ->
+   (Result_10);
+  createBranch: (companyId: CompanyId, name: text, location: text) ->
+   (Result_9);
+  createCategory: (companyId: CompanyId, name: CategoryName) -> (Result_8);
+  createCompany: (name: text, planId: PlanId) -> (Result_7);
+  createExpense: (companyId: CompanyId, amount: nat, categoryId: nat,
+   vendorId: opt nat, branchId: opt nat, paymentMode: PaymentMode, date:
+   Timestamp, notes: text, receiptUrl: opt text) -> (Result_6);
+  createSalary: (staffId: nat, companyId: CompanyId, month: nat, year: 
+   nat, baseSalary: nat, advance: nat, bonus: nat, deduction: nat) ->
+   (Result_5);
+  createStaff: (companyId: CompanyId, name: text, email: text, designation:
+   text, baseSalary: nat, branchId: opt nat) -> (Result_4);
+  createVendor: (companyId: CompanyId, name: text, category: text, email:
+   opt text, phone: opt text) -> (Result_3);
+  deleteExpense: (id: nat, companyId: CompanyId) -> (Result_1);
+  filterExpenses: (filter: ExpenseFilter) -> (vec Expense) query;
+  getCompany: (id: CompanyId) -> (opt Company) query;
+  getDashboard: (companyId: CompanyId, month: nat, year: nat) ->
+   (DashboardSummary) query;
+  getMyCompanies: () -> (vec CompanyId) query;
+  getMyRole: (companyId: CompanyId) -> (opt Role) query;
+  getPlans: () -> (vec SubscriptionPlan) query;
+  getSaasStats: () ->
+   (record {
+      activeCompanies: nat;
+      totalCompanies: nat;
+      totalUsers: nat;
+    }) query;
+  listApprovals: (expenseId: opt nat) -> (vec Approval) query;
+  listAssets: (companyId: CompanyId) -> (vec Asset) query;
+  listAuditLogs: (companyId: CompanyId) -> (vec AuditLog) query;
+  listBranches: (companyId: CompanyId) -> (vec Branch) query;
+  listBudgets: (companyId: CompanyId, month: opt nat, year: opt nat) ->
+   (vec Budget) query;
+  listCategories: (companyId: CompanyId) -> (vec ExpenseCategory) query;
+  listCompanies: () -> (vec Company) query;
+  listCompanyMembers: (companyId: CompanyId) -> (vec CompanyMember) query;
+  listSalaries: (companyId: CompanyId, staffId: opt nat, month: opt nat,
+   year: opt nat) -> (vec Salary) query;
+  listStaff: (companyId: CompanyId) -> (vec Staff) query;
+  listVendors: (companyId: CompanyId) -> (vec Vendor) query;
+  markSalaryPaid: (id: nat, companyId: CompanyId) -> (Result_1);
+  seedDemoData: () -> (Result_2);
+  setCompanyActive: (id: CompanyId, active: bool) -> (Result_1);
+  setStaffStatus: (id: nat, companyId: CompanyId, status: StaffStatus) ->
+   (Result_1);
+  updateAsset: (id: nat, companyId: CompanyId, condition: opt AssetCondition,
+   assignedTo: opt nat, notes: opt text) -> (Result_1);
+  upsertBudget: (companyId: CompanyId, categoryId: nat, month: nat, year:
+   nat, amount: nat) -> (Result);
+}
